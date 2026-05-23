@@ -1,0 +1,21 @@
+{
+  "mappings": {
+    "properties": {
+      "term": {
+        "type": "keyword"
+      },
+      "searchType": {
+        "type": "keyword"
+      },
+      "resultCount": {
+        "type": "integer"
+      },
+      "adminId": {
+        "type": "keyword"
+      },
+      "searchedAt": {
+        "type": "date"
+      }
+    }
+  }
+}

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopPro 관리자</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+      <form class="login-card" id="loginForm">
+        <div class="brand login-brand">
+          <span class="brand-mark">SP</span>
+          <div>
+            <strong>ShopPro</strong>
+            <span>관리자 로그인</span>
+          </div>
+        </div>
+        <h1 id="loginTitle">관리자 로그인</h1>
+        <label>
+          <span>아이디</span>
+          <input id="adminId" autocomplete="username" value="admin" required />
+        </label>
+        <label>
+          <span>비밀번호</span>
+          <input id="adminPassword" type="password" autocomplete="current-password" value="shoppro123" required />
+        </label>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="primary-action" type="submit">로그인</button>
+      </form>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">SP</span>
+          <div>
+            <strong>ShopPro</strong>
+            <span>문구 잡화 관리자</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="관리자 메뉴">
+          <button class="nav-item is-active" type="button" data-view="dashboard">
+            <span aria-hidden="true">▦</span>
+            대시보드
+          </button>
+          <button class="nav-item" type="button" data-view="products">
+            <span aria-hidden="true">□</span>
+            상품 관리
+          </button>
+          <button class="nav-item" type="button" data-view="orders">
+            <span aria-hidden="true">≡</span>
+            주문 관리
+          </button>
+          <button class="nav-item" type="button" data-view="inventory">
+            <span aria-hidden="true">▤</span>
+            재고 관리
+          </button>
+          <button class="nav-item" type="button" data-view="sales">
+            <span aria-hidden="true">▥</span>
+            매출 통계
+          </button>
+          <button class="nav-item" type="button" data-view="search">
+            <span aria-hidden="true">⌕</span>
+            검색 분석
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Stationery Commerce Admin</p>
+            <h1 id="pageTitle">대시보드</h1>
+          </div>
+          <div class="admin-profile">
+            <span class="status-dot"></span>
+            <span id="adminName">관리자</span>
+            <button class="text-action logout-action" type="button" id="logoutButton">로그아웃</button>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view is-active" aria-labelledby="pageTitle">
+          <div class="metrics-grid" id="metricsGrid"></div>
+
+          <div class="content-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>최근 주문</h2>
+                <span>오늘 접수 기준</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>주문번호</th>
+                      <th>고객명</th>
+                      <th>상품</th>
+                      <th>금액</th>
+                      <th>상태</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentOrdersBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>인기 상품</h2>
+                <span>판매 수량 기준</span>
+              </div>
+              <div class="rank-list" id="popularProducts"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>재고 알림</h2>
+                <span>20개 미만</span>
+              </div>
+              <div class="stock-alerts" id="stockAlerts"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="productsView" class="view" aria-labelledby="pageTitle">
+          <div class="toolbar">
+            <label class="search-field">
+              <span>상품 검색</span>
+              <input id="productSearch" type="search" placeholder="상품명 또는 카테고리" />
+            </label>
+            <label>
+              <span>카테고리</span>
+              <select id="categoryFilter"></select>
+            </label>
+            <label>
+              <span>판매 상태</span>
+              <select id="productStatusFilter">
+                <option value="all">전체</option>
+                <option value="판매중">판매중</option>
+                <option value="일시품절">일시품절</option>
+                <option value="판매중지">판매중지</option>
+              </select>
+            </label>
+            <button class="primary-action" type="button" id="addProductButton">상품 등록</button>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>상품 목록</h2>
+              <span id="productCount">0개</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>상품번호</th>
+                    <th>상품명</th>
+                    <th>카테고리</th>
+                    <th>판매가</th>
+                    <th>재고</th>
+                    <th>상태</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="productsBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="ordersView" class="view" aria-labelledby="pageTitle">
+          <div class="toolbar">
+            <label class="search-field">
+              <span>주문 검색</span>
+              <input id="orderSearch" type="search" placeholder="주문번호, 고객명, 상품명" />
+            </label>
+            <label>
+              <span>주문 상태</span>
+              <select id="orderStatusFilter">
+                <option value="all">전체</option>
+                <option value="결제 완료">결제 완료</option>
+                <option value="상품 준비중">상품 준비중</option>
+                <option value="배송중">배송중</option>
+                <option value="배송 완료">배송 완료</option>
+                <option value="주문 취소">주문 취소</option>
+              </select>
+            </label>
+          </div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>주문 목록</h2>
+              <span id="orderCount">0건</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>주문번호</th>
+                    <th>고객명</th>
+                    <th>상품</th>
+                    <th>결제금액</th>
+                    <th>주문일</th>
+                    <th>상태</th>
+                    <th>변경</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="inventoryView" class="view" aria-labelledby="pageTitle">
+          <div class="metrics-grid compact" id="inventoryMetrics"></div>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>재고 목록</h2>
+              <span>수량은 즉시 화면에 반영됩니다</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>상품번호</th>
+                    <th>상품명</th>
+                    <th>카테고리</th>
+                    <th>재고</th>
+                    <th>상태</th>
+                    <th>입고 필요</th>
+                    <th>수량 수정</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="salesView" class="view" aria-labelledby="pageTitle">
+          <div class="metrics-grid compact" id="salesMetrics"></div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h2>카테고리별 매출</h2>
+                <span>샘플 주문 기준</span>
+              </div>
+              <div class="bar-list" id="categorySales"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>주문 상태 비율</h2>
+                <span>전체 주문 기준</span>
+              </div>
+              <div class="bar-list" id="orderStatusStats"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="searchView" class="view" aria-labelledby="pageTitle">
+          <div class="toolbar search-toolbar">
+            <label class="search-field">
+              <span>통합 검색</span>
+              <input id="globalSearch" type="search" placeholder="상품명, 카테고리, 주문번호, 고객명" />
+            </label>
+            <label>
+              <span>검색 대상</span>
+              <select id="searchTypeFilter">
+                <option value="all">전체</option>
+                <option value="products">상품</option>
+                <option value="orders">주문</option>
+              </select>
+            </label>
+            <button class="primary-action" type="button" id="runSearchButton">검색</button>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h2>검색 결과</h2>
+                <span id="searchResultCount">0건</span>
+              </div>
+              <div class="search-results" id="searchResults"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>자동완성 후보</h2>
+                <span>현재 데이터 기준</span>
+              </div>
+              <div class="suggestion-list" id="searchSuggestions"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>인기 검색어</h2>
+                <span>브라우저 로그 기준</span>
+              </div>
+              <div class="rank-list" id="popularSearchTerms"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="modal" id="productModal">
+      <form method="dialog" class="modal-card" id="productForm">
+        <div class="panel-header">
+          <h2 id="productModalTitle">상품 등록</h2>
+          <button class="icon-button" type="button" id="closeProductModal" aria-label="닫기">×</button>
+        </div>
+
+        <input type="hidden" id="productId" />
+
+        <div class="form-grid">
+          <label>
+            <span>상품명</span>
+            <input id="productName" required />
+          </label>
+          <label>
+            <span>카테고리</span>
+            <select id="productCategory" required></select>
+          </label>
+          <label>
+            <span>판매가</span>
+            <input id="productPrice" type="number" min="0" step="100" required />
+          </label>
+          <label>
+            <span>재고 수량</span>
+            <input id="productStock" type="number" min="0" required />
+          </label>
+          <label>
+            <span>판매 상태</span>
+            <select id="productStatus" required>
+              <option value="판매중">판매중</option>
+              <option value="일시품절">일시품절</option>
+              <option value="판매중지">판매중지</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="secondary-action" type="button" id="cancelProductModal">취소</button>
+          <button class="primary-action" type="submit">저장</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

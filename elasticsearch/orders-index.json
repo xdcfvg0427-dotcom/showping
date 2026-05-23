@@ -1,0 +1,51 @@
+{
+  "settings": {
+    "analysis": {
+      "analyzer": {
+        "shoppro_korean_search": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "trim"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "id": {
+        "type": "keyword"
+      },
+      "customerName": {
+        "type": "text",
+        "analyzer": "shoppro_korean_search",
+        "fields": {
+          "keyword": {
+            "type": "keyword"
+          },
+          "suggest": {
+            "type": "search_as_you_type"
+          }
+        }
+      },
+      "items": {
+        "type": "text",
+        "analyzer": "shoppro_korean_search"
+      },
+      "productIds": {
+        "type": "keyword"
+      },
+      "totalPrice": {
+        "type": "integer"
+      },
+      "status": {
+        "type": "keyword"
+      },
+      "orderedAt": {
+        "type": "date"
+      },
+      "updatedAt": {
+        "type": "date"
+      }
+    }
+  }
+}
